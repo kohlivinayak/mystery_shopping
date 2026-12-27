@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Unknown Destination: trips where you find out last</title>
+  <meta name="description" content="Pick a trip by days, weather and comfort. We book the flights and the stay. You find out where you're going 2 days before you fly." />
+  <meta name="theme-color" content="#f6cdd2" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23c81e5b'/><path d='M5 15 27 6 19 27 15 18Z' fill='white'/></svg>" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#trips">Skip to the trips</a>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div id="veil" aria-hidden="true"></div>
+
+  <header>
+    <a class="brand" href="/" aria-label="The Unknown Destination, back to all doors">The Unknown<br />Destination</a>
+    <nav>
+      <a class="quiet nav-things" href="/">All doors</a>
+      <button id="sound" class="quiet" type="button" aria-pressed="false">Sound: off</button>
+      <a class="btn small" href="#book">Save my seat</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="top" class="hero">
+      <h1>Your destination is classified.</h1>
+      <div class="hero-side">
+        <p>Your next adventure is booked. Your only job is to show up.</p>
+        <form id="boarding">
+          <label for="name">Name on the ticket</label>
+          <div class="row">
+            <input id="name" name="name" maxlength="18" autocomplete="given-name" placeholder="Your first name" />
+            <button class="btn" type="submit">Get on board</button>
+          </div>
+        </form>
+      </div>
+      <p class="steer" aria-hidden="true"></p>
+    </section>
+
+    <section id="trips" class="trips">
+      <div class="lead">
+        <h2>Pick a flight, not a place</h2>
+        <p>Choose by days, weather and comfort. We take care of the flights and the stay. The last column never settles, however long you stare.</p>
+      </div>
+      <div class="board">
+        <div class="board-head" aria-hidden="true"><span>Flight</span><span>Leaves</span><span>Days</span><span>Type</span><span>Destination</span></div>
+        <div id="rows" role="radiogroup" aria-label="Choose a trip"></div>
+        <div id="detail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="how" class="how">
+      <h2>How we keep a secret</h2>
+      <ol>
+        <li><span class="when">Today</span><h3>You choose the shape of it</h3><p>Days, weather, comfort. You know what to expect from the trip, and nothing about where it is.</p></li>
+        <li><span class="when">7 days before</span><h3>The Mystery Box lands</h3><p>A box arrives at your door with your name on it. One card inside stays sealed.</p></li>
+        <li class="big"><span class="when">2 days before</span><h3>Your tickets arrive</h3><p>Flights, stay and the answer. Until this moment, nobody outside our team knows.</p></li>
+        <li><span class="when">Departure day</span><h3>You show up</h3><p>Your group is on WhatsApp, a photographer is with you, and everything is already booked.</p></li>
+        <li><span class="when">Back home</span><h3>A second box</h3><p>The Souvenir Box, filled with things from the place you now know by name.</p></li>
+      </ol>
+    </section>
+
+    <section id="box" class="box">
+      <div class="pin">
+        <div class="box-copy">
+          <h2>It’s for you. Open it.</h2>
+          <p id="box-intro">One week before you fly, this turns up at your door. Keep scrolling to lift the lid.</p>
+          <div id="box-note" aria-live="polite" hidden></div>
+        </div>
+        <ul id="box-items" aria-label="What’s in the box"></ul>
+      </div>
+    </section>
+
+    <section id="pass" class="pass night">
+      <div class="lead">
+        <h2>Two days to go. Your pass is here.</h2>
+        <p>Scratch the panel to find out where you’re going.</p>
+      </div>
+      <div class="ticket-wrap">
+        <article class="ticket" aria-label="Your boarding pass">
+          <div class="t-main">
+            <div class="t-top"><strong>The Unknown Destination</strong><span data-f="code"></span></div>
+            <dl>
+              <div class="wide"><dt>Passenger</dt><dd data-f="name"></dd></div>
+              <div><dt><label for="from">Flying from</label></dt><dd><input id="from" maxlength="14" placeholder="Your city" autocomplete="address-level2" /></dd></div>
+              <div><dt>Leaves</dt><dd data-f="month"></dd></div>
+            </dl>
+            <div class="scratch">
+              <span class="t-label">Destination</span>
+              <div class="scratch-area">
+                <p id="nice"><b>Nice try<span data-f="comma"></span>.</b> This one unlocks 2 days before you really fly.</p>
+                <canvas id="foil" aria-hidden="true"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="t-stub"><span class="t-label">Trip length</span><b data-f="days"></b><span class="t-label">Seat</span><b>Window, obviously</b><div class="bars" aria-hidden="true"></div></div>
+        </article>
+      </div>
+      <div class="actions"><button id="scratch-btn" class="btn light" type="button">Scratch it for me</button><button id="save" class="btn" type="button">Save my pass as an image</button></div>
+    </section>
+
+    <section id="after" class="after">
+      <blockquote>You came not knowing where you were going. We hope you leave with memories you’ll never forget.</blockquote>
+      <div class="souvenirs">
+        <h3>The Souvenir Box</h3>
+        <p>Waiting for you after the trip:</p>
+        <ul><li>A piece of local handicraft</li><li>The tea or coffee you drank there</li><li>A framed photo of your group</li><li>A map print of everywhere you went</li><li>A postcard, this time with the name on it</li></ul>
+      </div>
+    </section>
+
+    <section id="book" class="book">
+      <h2>Ready to not know?</h2>
+      <p id="book-line"></p>
+      <div class="actions"><a id="register" class="btn" href="#book">Register for this trip</a><a id="whatsapp" class="btn light" href="#book">Ask us on WhatsApp</a></div>
+      <p id="book-msg" role="status"></p>
+      <p class="also">Not travelling right now? <a href="/">Pick another door.</a></p>
+    </section>
+  </main>
+</body>
+</html>

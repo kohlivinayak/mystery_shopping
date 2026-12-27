@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Unknown: pick a door, find out later</title>
+  <meta name="description" content="A trip, a perfume, a watch, a book or a game. You choose the kind of surprise. We keep the rest secret until it's time." />
+  <meta name="theme-color" content="#f6cdd2" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23c81e5b'/><path d='M5 15 27 6 19 27 15 18Z' fill='white'/></svg>" />
+  <script type="module" src="/src/home.js"></script>
+</head>
+<body class="home">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <main>
+    <div class="home-top">
+      <div class="home-bar"><p class="brand">The Unknown</p><nav><a id="hate" class="quiet" href="#rules" hidden>What if I hate it?</a><button id="sound" class="quiet" type="button" aria-pressed="false">Sound: off</button></nav></div>
+      <h1>Pick a door.<br />Find out later.</h1>
+    </div>
+    <nav class="doors" aria-label="Choose what to be surprised by">
+      <a href="/trips.html" data-door="trips"><span class="slot"></span><span class="card"><strong>A trip</strong><span>You know the weather. Not the place.</span></span></a>
+      <a href="/perfume.html" data-door="perfume"><span class="slot"></span><span class="card"><strong>A perfume</strong><span>You know the mood. Not the name.</span></span></a>
+      <a href="/watch.html" data-door="watch"><span class="slot"></span><span class="card"><strong>A watch</strong><span>You know the strap. Not the maker.</span></span></a>
+      <a href="/book.html" data-door="book"><span class="slot"></span><span class="card"><strong>A book</strong><span>You know the feeling. Not the title.</span></span></a>
+      <a href="/game.html" data-door="game"><span class="slot"></span><span class="card"><strong>A game</strong><span>Board or PS. Not which one.</span></span></a>
+      <a href="/surprise.html" data-door="surprise"><span class="slot"></span><span class="card"><strong>Surprise me</strong><span>You know the budget. That’s it.</span></span></a>
+    </nav>
+  </main>
+  <div id="through" aria-hidden="true"></div>
+</body>
+</html>

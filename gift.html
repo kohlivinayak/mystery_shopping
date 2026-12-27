@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>There’s a sealed box here with your name on it</title>
+  <meta name="description" content="You can shake it. You can’t open it yet." />
+  <meta property="og:title" content="There’s a sealed box here with your name on it" />
+  <meta property="og:description" content="You can shake it. You can’t open it yet." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#cdebd8" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23c81e5b'/><path d='M5 15 27 6 19 27 15 18Z' fill='white'/></svg>" />
+  <script type="module" src="/src/gift.js"></script>
+</head>
+<body class="things gift">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <header>
+    <a class="brand" href="/">The Unknown</a>
+    <nav><button id="sound" class="quiet" type="button" aria-pressed="false">Sound: off</button></nav>
+  </header>
+  <main>
+    <section class="hero start">
+      <h1 id="title"></h1>
+      <div class="hero-side gift-panel">
+        <p id="line" aria-live="polite"></p>
+        <blockquote id="note" hidden></blockquote>
+        <div class="actions"><button id="shake" class="btn" type="button">Shake it</button><button id="open" class="btn" type="button" hidden>Open it</button><a id="own" class="btn" href="/" hidden>Pick a door</a></div>
+        <form id="guess" autocomplete="off">
+          <label for="g">What do you think it is?</label>
+          <div class="row"><input id="g" maxlength="40" placeholder="Your best guess" required /><button class="btn light" type="submit">Lock it in</button></div>
+        </form>
+        <p id="reply" role="status"></p>
+        <a id="tell" class="btn light" target="_blank" rel="noopener" hidden></a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

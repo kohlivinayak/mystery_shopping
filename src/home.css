@@ -1,0 +1,18 @@
+.home main { min-height: 100svh; display: flex; flex-direction: column; padding: 1.1rem var(--gut) 1.75rem; }
+.home h1 { font-size: clamp(2.3rem, min(7.4vw, 13svh), 7.5rem); line-height: 1.02; max-width: none; margin: 1.4rem 0 1.75rem; }
+.home-bar { display: flex; justify-content: space-between; align-items: center; } .home-bar nav { display: flex; gap: .5rem; }
+.doors { flex: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+.doors a { display: flex; flex-direction: column; text-align: center; text-decoration: none; }
+.slot { display: block; flex: 1; min-height: 15rem; margin-bottom: 1.1rem; }
+.card { display: block; background: var(--paper); border-radius: 6px; padding: .9rem .9rem 1rem; min-height: 7.1rem; transition: background .2s, color .2s; }
+.card strong { display: block; font: 400 1.35rem/1.2 var(--display); } .card span { display: block; margin-top: .3rem; font-size: 1.0625rem; line-height: 1.35; text-wrap: balance; }
+.doors a:hover .card, .doors a:focus-visible .card { background: var(--ink); color: var(--paper); }
+#through { position: fixed; inset: 0; opacity: 0; pointer-events: none; transition: opacity .45s .45s; }
+.leaving #through { opacity: 1; }
+.flat .slot { display: none; }
+@media (max-width: 1180px) and (min-width: 961px) { .doors { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2rem; } }
+@media (max-width: 960px) {
+  .doors { grid-template-columns: 1fr 1fr; gap: 1.5rem .75rem; }
+  .slot { flex: none; height: 15rem; margin-bottom: .8rem; }
+  .card { min-height: 0; flex: 1; } .card strong { font-size: 1.15rem; white-space: nowrap; }
+}

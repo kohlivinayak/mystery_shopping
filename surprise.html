@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unknown Surprise: you pick a budget, we pick everything</title>
+  <meta name="description" content="Choose a budget. We choose everything else. It could be a perfume, a watch, a book or a game." />
+  <meta name="theme-color" content="#cdebd8" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23c81e5b'/><path d='M5 15 27 6 19 27 15 18Z' fill='white'/></svg>" />
+  <script type="module" src="/src/journey.js"></script>
+</head>
+<body class="things" data-thing="surprise">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <header>
+    <a class="brand" href="/">The Unknown</a>
+    <nav><button id="sound" class="quiet" type="button" aria-pressed="false">Sound: off</button><a class="btn small" href="/">All doors</a></nav>
+  </header>
+  <main>
+    <section id="top" class="hero start">
+      <h1>You pick a budget. We pick everything else.</h1>
+      <div class="hero-side">
+        <p>It could be a perfume, a watch, a book or a game. We won’t even tell you that much.</p>
+        <form id="boarding">
+          <label for="name">Who’s it for?</label>
+          <div class="row"><input id="name" name="name" maxlength="18" autocomplete="given-name" placeholder="First name" /><button class="btn" type="submit">Surprise me</button></div>
+        </form>
+      </div>
+    </section>
+    <form id="journey" autocomplete="off"></form>
+    <section id="order" class="book">
+      <h2>Sealed. Now what?</h2>
+      <div class="order-grid">
+        <article class="slip" aria-live="polite">
+          <h3 id="slip-name"></h3>
+          <dl id="slip-list"></dl>
+        </article>
+        <div>
+          <ol class="after-order">
+            <li><h3>We choose it by hand</h3><p>A person reads your answers and picks one thing you’d never have picked.</p></li>
+            <li><h3>It arrives in a plain box</h3><p>You’re allowed to shake it. It won’t help.</p></li>
+            <li><h3>You open the sealed card</h3><p>Inside is what it is, who made it and why we picked it for you.</p></li>
+          </ol>
+          <p class="wrap-first">Is it a present? <a href="#gift">Make their gift link first.</a></p>
+          <div class="actions"><a id="send" class="btn" href="#order">Send my order on WhatsApp</a></div>
+          <p id="book-msg" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <section class="fun">
+      <div class="fun-grid">
+        <article id="gift">
+          <h2>Giving it to someone?</h2>
+          <p>Send them a sealed box they can shake but can’t open until the day you choose.</p>
+          <form id="gift-form" autocomplete="off">
+            <div class="field"><label for="g-to">Their first name</label><input id="g-to" maxlength="18" required /></div>
+            <div class="field"><label for="g-from">Your name</label><input id="g-from" maxlength="18" required /></div>
+            <div class="field"><label for="g-note">A note they’ll read when it opens</label><textarea id="g-note" rows="2" maxlength="140" placeholder="Happy birthday. Act surprised."></textarea></div>
+            <div class="field"><label for="g-date">The day it opens</label><input id="g-date" type="date" required /></div>
+            <label class="tick" id="g-kind-row"><input id="g-kind" type="checkbox" /> <span></span></label>
+            <button class="btn" type="submit">Make the gift link</button>
+          </form>
+          <div class="result" id="gift-out" role="status" hidden><p></p><div class="actions"><button id="g-copy" class="btn" type="button">Copy the link</button><a id="g-wa" class="btn light" target="_blank" rel="noopener">Send on WhatsApp</a><a id="g-see" class="btn light" target="_blank" rel="noopener">See what they’ll see</a></div></div>
+        </article>
+        <article>
+          <h2>Tell everyone you know nothing</h2>
+          <p>A picture for your story, made from the choices you just made.</p>
+          <button id="card-make" class="btn" type="button">Make my card</button>
+          <div class="result" id="card-out" role="status" hidden><img alt="" /><div class="actions"><button id="card-share" class="btn" type="button" hidden>Share it</button><a id="card-save" class="btn light" download="my-unknown.png">Save the image</a></div></div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
